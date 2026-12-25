@@ -1,0 +1,99 @@
+---
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '../style.css';
+
+const title = 'Mournrift — Dark Fantasy Action RPG';
+const description = 'Death let you go. Something followed. Mournrift is a loot-driven action RPG set in a haunted northern wilderness. In development.';
+const share = new URL('/share.jpg', Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#060d13" />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={share} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mournrift concept art of a lone traveler overlooking a moonlit river." />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main>
+      <section id="top" aria-label="Mournrift">
+        <picture>
+          <source media="(max-aspect-ratio: 11/20)" srcset="/winter.webp" />
+          <source media="(max-aspect-ratio: 9/10)" srcset="/valley.webp" />
+          <img class="scene" src="/north.webp" fetchpriority="high" alt="Concept art of a cloaked traveler standing across the river from a village beneath an enormous moon." />
+        </picture>
+        <div class="snow" aria-hidden="true"></div>
+        <header>
+          <img src="/favicon.svg" alt="" width="48" height="54" />
+          <span class="label">In development</span>
+        </header>
+        <div class="title">
+          <h1><img src="/mournrift.svg" width="915" height="160" alt="Mournrift" /></h1>
+          <p>Death let you go. Something followed.</p>
+        </div>
+        <a class="discover label" href="#game">Discover
+          <svg width="42" height="28" viewBox="0 0 42 28" aria-hidden="true">
+            <path fill="currentColor" d="M0 5L21 18L42 5L21 22ZM21 0L24 8L21 14L18 8Z"/>
+          </svg>
+        </a>
+        <button hidden aria-label="Pause snowfall">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5h2v14H8zm6 0h2v14h-2z"/>
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+      </section>
+      <section id="game" aria-labelledby="intro" tabindex="-1">
+        <img class="scene" src="/forest.webp" loading="lazy" alt="" />
+        <div class="copy">
+          <p class="label">A dark fantasy action RPG</p>
+          <h2 id="intro">The woods know your name.</h2>
+          <p>You’ve come back from the dead. In the villages of the north, they still cover the mirrors when someone dies. And when a voice calls from the birches, even a voice they love, they never answer.</p>
+          <div class="divider" aria-hidden="true">◆</div>
+          <p>Hunt for loot that changes how you fight. Draw a horde together, let a curse spread through the ranks, then detonate it with a single cast.</p>
+          <p>When the last body falls, the voice is still there.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <small>© {new Date().getUTCFullYear()} Mournrift</small>
+      <a href="#top" aria-label="Back to top"><img src="/favicon.svg" width="36" height="42" alt="" /></a>
+      <small>Concept artwork</small>
+    </footer>
+    <script>
+      const snow = document.querySelector('.snow')!;
+      const toggle = document.querySelector('button')!;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      function setup() {
+        snow.replaceChildren();
+        toggle.hidden = motion.matches;
+        if (motion.matches) return;
+        const count = Math.min(110, Math.ceil(innerWidth / 10));
+        for (let i = 0; i < count; i++) {
+          const flake = document.createElement('i');
+          const size = 1 + Math.random() ** 2 * 3;
+          flake.style.cssText = `left:${Math.random()*110}%;width:${size}px;opacity:${Math.random()*.6+.15};animation-duration:${48/size}s;animation-delay:-${Math.random()*48}s`;
+          snow.append(flake);
+        }
+      }
+      setup();
+      motion.addEventListener('change', setup);
+      toggle.addEventListener('click', () => {
+        const paused = snow.classList.toggle('paused');
+        toggle.setAttribute('aria-label', paused ? 'Resume snowfall' : 'Pause snowfall');
+      });
+    </script>
+  </body>
+</html>

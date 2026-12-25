@@ -1,0 +1,101 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  scrollbar-color: #53606a var(--ink);
+  scrollbar-width: thin;
+  --gold: #e6cc9f;
+  --ink: #060d13;
+  --edge: clamp(20px, 3.5vw, 70px);
+  background: var(--ink);
+  color: #fcf8ef;
+  font: 500 100% 'Cormorant Garamond', Georgia, serif;
+  text-align: center;
+}
+body, h1, h2, p { margin: 0 }
+a, button { color: inherit; text-decoration: none }
+a:hover, button:hover { color: var(--gold) }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px }
+section { position: relative; isolation: isolate; overflow: hidden }
+#top { height: 100svh; min-height: 480px }
+.scene, .snow, section::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+section::before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(transparent 76%, var(--ink)), linear-gradient(90deg,#02081066,transparent 30% 70%,#02081066);
+}
+header, footer { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--edge) }
+header { padding-top: 3.5svh; filter: drop-shadow(0 2px 5px black) }
+.label, small { font: 500 .69rem/1.5 Arial,sans-serif; letter-spacing: .24em; text-transform: uppercase }
+header span { display: flex; align-items: center; gap: 14px; text-shadow: 0 1px 4px black }
+header span::before { content: ''; background: var(--gold); width: 6px; height: 6px; rotate: 45deg; box-shadow: 0 0 10px #f9b552 }
+.title { position: absolute; inset: 31.5% 0 auto; filter: drop-shadow(0 3px 9px #010813) }
+h1 img { display: block; width: min(70vw,118svh,1200px); height: auto; margin: auto }
+.title p { margin-top: 1.4svh; text-transform: uppercase; font-size: clamp(16px,1.45vw,26px); letter-spacing: .17em; text-shadow: 0 1px 5px #000 }
+.discover { position: absolute; bottom: 2svh; left: 50%; translate: -50%; padding: 8px 20px; display: grid; justify-items: center; gap: 10px; text-shadow: 0 1px 4px black }
+.discover svg { color: var(--gold) }
+button {
+  position: absolute; right: var(--edge); bottom: 4svh; cursor: pointer;
+  border: 1px solid #ffffff66; background: #03081155;
+  width: 44px; height: 44px; border-radius: 50%;
+}
+button svg { vertical-align: middle }
+.paused ~ button path:first-child, .snow:not(.paused) ~ button path:last-child { display: none }
+.snow i { position: absolute; top: -2%; background: #effaff; aspect-ratio: 1; border-radius: 50%; animation: drift linear infinite }
+.paused i { animation-play-state: paused }
+@keyframes drift {
+  45% { transform: translate(-9vw, 47svh) }
+  100% { transform: translate(-12vw, 105svh) }
+}
+#game { min-height: 90svh; display: grid; place-items: center; padding: 110px 6vw; outline: none }
+#game::before { background: linear-gradient(var(--ink),transparent 28% 70%,var(--ink)), #03091352 }
+.copy { font-size: clamp(21px,1.7vw,28px); line-height: 1.46; color: #dce4e8; text-wrap: balance }
+.copy p { max-width: 29em; margin: auto }
+.copy p:last-child { margin-top: 1em }
+.copy .label, .divider { color: var(--gold) }
+h2 { color: #fbf6eb; font: inherit; font-size: clamp(38px,4.3vw,84px); line-height: 1.06; margin: .45em 0 .65em }
+.divider { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 30px auto; font-size: 12px }
+.divider::before, .divider::after { content: ''; width: 74px; height: 1px; background: #e6cc9f70 }
+footer { padding-block: 28px; color: #afbac2 }
+small { font-size: 10px; letter-spacing: .14em; flex: 1; text-align: left }
+small:last-child { text-align: right }
+footer a { padding: 6px }
+@media (min-aspect-ratio: 16/9) {
+  #top .scene { width: 178svh; left: 50%; translate: -50%; mask-image: linear-gradient(90deg, transparent, black 9% 91%, transparent) }
+}
+@media (max-aspect-ratio: 6/5) {
+  h1 img { width: 88vw }
+  .title { top: 34% }
+  .title p { margin-top: 2.5svh }
+}
+@media (max-aspect-ratio: 9/10) {
+  .title { top: 35% }
+}
+@media (max-width: 660px) {
+  header img { width: 36px; height: auto }
+  .label, small { font-size: 10px; letter-spacing: .17em }
+  .title p { width: 19em; max-width: 95%; margin-inline: auto; line-height: 1.65; text-wrap: balance }
+  #game { padding-block: 80px }
+  small { font-size: 9px }
+}
+@media (max-width: 660px) and (min-aspect-ratio: 1/1) {
+  .title p { width: auto; font-size: 12px }
+}
+@media (max-height: 480px) {
+  #top { min-height: 340px }
+  header img { width: 32px; height: auto }
+  .discover { bottom: 0; padding: 12px 24px }
+  .discover svg { display: none }
+  .title p { font-size: 12px; margin-top: 0 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .discover svg { transition: transform .4s }
+  .discover:hover svg { transform: translateY(4px) }
+}
