@@ -50,7 +50,9 @@ h1 img { display: block; width: min(70vw,118svh,1200px); height: auto; margin: a
 .snow::before, .snow::after {
   content: '';
   position: absolute;
-  inset: 0;
+  /* Travel one full tile for a seamless loop. */
+  inset: calc(-1 * var(--tile)) calc(-1 * var(--tile)) 0 0;
+  animation: drift var(--period) linear infinite;
   background: url('/snow.svg') repeat;
   background-size: var(--tile) var(--tile);
 }
@@ -60,14 +62,22 @@ h1 img { display: block; width: min(70vw,118svh,1200px); height: auto; margin: a
   .snow::before { opacity: .9 }
   .snow::after { --tile: 500px }
 }
-@media (prefers-reduced-motion: no-preference) {
-  /* Move each repeating layer by exactly one tile for a seamless loop. */
-  .snow::before, .snow::after {
-    inset: calc(-1 * var(--tile)) calc(-1 * var(--tile)) 0 0;
-    animation: drift var(--period) linear infinite;
-  }
-  @keyframes drift {
-    to { transform: translate(calc(-1 * var(--tile)), var(--tile)) }
+@keyframes drift {
+  to { transform: translate(calc(-1 * var(--tile)), var(--tile)) }
+}
+.snow-option { display: none }
+@media (prefers-reduced-motion: reduce) {
+  .snow::before, .snow::after { animation: none; inset: 0 }
+  @supports selector(body:has(input:checked)) {
+    .snow-option {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      flex-basis: 100%; min-height: 44px; cursor: pointer; accent-color: var(--gold);
+    }
+    body:has(#animate-snow:checked) .snow::before,
+    body:has(#animate-snow:checked) .snow::after {
+      animation: drift var(--period) linear infinite;
+      inset: calc(-1 * var(--tile)) calc(-1 * var(--tile)) 0 0;
+    }
   }
 }
 #game { min-height: 90svh; display: grid; place-items: center; padding: 110px 6vw; outline: none }
@@ -79,9 +89,9 @@ h1 img { display: block; width: min(70vw,118svh,1200px); height: auto; margin: a
 h2 { color: #fbf6eb; font: inherit; font-size: clamp(38px,4.3vw,84px); line-height: 1.06; margin: .45em 0 .65em }
 .divider { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 30px auto; font-size: 12px }
 .divider::before, .divider::after { content: ''; width: 74px; height: 1px; background: #e6cc9f70 }
-footer { padding-block: 28px; color: #afbac2 }
+footer { flex-wrap: wrap; padding-block: 28px; color: #afbac2 }
 small { font-size: 10px; letter-spacing: .14em; flex: 1; text-align: left }
-small:last-child { text-align: right }
+small:last-of-type { text-align: right }
 footer a { padding: 6px }
 @media (min-aspect-ratio: 16/9) {
   #top .scene { width: 178svh; left: 50%; translate: -50%; mask-image: linear-gradient(90deg, transparent, black 9% 91%, transparent) }

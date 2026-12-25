@@ -19,7 +19,7 @@ Open [the local preview](http://127.0.0.1:4321/) and refresh after edits. Stop t
 
 ## Check a change
 
-Use a GitHub issue, feature branch and pull request. Check desktop, tablet and phone layouts. Use Tab and Enter to navigate. With reduced motion enabled the snow should remain visible and still. Check for failed requests, external resources and unexpected asset growth.
+Use a GitHub issue, feature branch and pull request. Check desktop, tablet and phone layouts. Use Tab and Enter to navigate. With reduced motion enabled the snow should remain visible and still until you select Animate snow in the footer. Check that unchecking it stops the snow. Check for failed requests, external resources and unexpected asset growth.
 
 ## Cloudflare Pages
 
