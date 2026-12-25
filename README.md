@@ -13,13 +13,13 @@ python -m http.server 4321 --bind 127.0.0.1 --directory public
 Open [the local preview](http://127.0.0.1:4321/) and refresh after edits. Stop the server with Ctrl+C. This local server does not apply Cloudflare response headers.
 
 - Edit copy, metadata and the copyright year in [index.html](public/index.html).
-- Adjust layout and motion in [style.css](public/style.css). Two repeating layers of [snow.svg](public/snow.svg) animate behind the title. A native checkbox pauses them.
+- Adjust layout and motion in [style.css](public/style.css). Two repeating layers of [snow.svg](public/snow.svg) animate behind the title.
 - The three hero compositions are selected by viewport aspect ratio. Keep the moon and traveler clear of text. Update the 1200 ? 630 social card separately when changing the artwork or lettering.
 - Cormorant Garamond Latin Medium is self-hosted under the [SIL Open Font License](public/font-license.txt). The illustrations are original AI-generated concept art.
 
 ## Check a change
 
-Use a GitHub issue, feature branch and pull request. Check desktop, tablet and phone layouts. Use Tab and Enter to navigate and Space to toggle snowfall. With reduced motion enabled the snow and pause control should disappear. Check for failed requests, external resources and unexpected asset growth.
+Use a GitHub issue, feature branch and pull request. Check desktop, tablet and phone layouts. Use Tab and Enter to navigate. With reduced motion enabled the snow should disappear. Check for failed requests, external resources and unexpected asset growth.
 
 ## Cloudflare Pages
 
