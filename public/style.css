@@ -1,3 +1,9 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/cormorant.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
 * { box-sizing: border-box }
 :root {
   color-scheme: dark;
@@ -12,8 +18,8 @@
   text-align: center;
 }
 body, h1, h2, p { margin: 0 }
-a, button { color: inherit; text-decoration: none }
-a:hover, button:hover { color: var(--gold) }
+a, .motion { color: inherit; text-decoration: none }
+a:hover, .motion:hover { color: var(--gold) }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 5px }
 section { position: relative; isolation: isolate; overflow: hidden }
 #top { height: 100svh; min-height: 480px }
@@ -40,18 +46,39 @@ h1 img { display: block; width: min(70vw,118svh,1200px); height: auto; margin: a
 .title p { margin-top: 1.4svh; text-transform: uppercase; font-size: clamp(16px,1.45vw,26px); letter-spacing: .17em; text-shadow: 0 1px 5px #000 }
 .discover { position: absolute; bottom: 2svh; left: 50%; translate: -50%; padding: 8px 20px; display: grid; justify-items: center; gap: 10px; text-shadow: 0 1px 4px black }
 .discover svg { color: var(--gold) }
-button {
-  position: absolute; right: var(--edge); bottom: 4svh; cursor: pointer;
-  border: 1px solid #ffffff66; background: #03081155;
-  width: 44px; height: 44px; border-radius: 50%;
-}
-button svg { vertical-align: middle }
-.paused ~ button path:first-child, .snow:not(.paused) ~ button path:last-child { display: none }
-.snow i { position: absolute; top: -2%; background: #effaff; aspect-ratio: 1; border-radius: 50%; animation: drift linear infinite }
-.paused i { animation-play-state: paused }
-@keyframes drift {
-  45% { transform: translate(-9vw, 47svh) }
-  100% { transform: translate(-12vw, 105svh) }
+.motion, .snow { display: none }
+@media (prefers-reduced-motion: no-preference) {
+  .motion {
+    position: absolute; right: var(--edge); bottom: 4svh;
+    display: grid; place-items: center;
+    width: 44px; height: 44px;
+  }
+  .motion input {
+    position: absolute; inset: 0; margin: 0; appearance: none;
+    border: 1px solid #ffffff66; background: #03081155;
+    border-radius: 50%; cursor: pointer;
+  }
+  .motion svg { position: relative; pointer-events: none }
+  .motion input:checked + svg path:first-child,
+  .motion input:not(:checked) + svg path:last-child { display: none }
+
+  /* Move each repeating layer by exactly one tile for a seamless loop. */
+  .snow { display: block; pointer-events: none; overflow: hidden }
+  .snow::before, .snow::after {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--tile)) calc(-1 * var(--tile)) 0 0;
+    background: url('/snow.svg') repeat;
+    background-size: var(--tile) var(--tile);
+    animation: drift var(--period) linear infinite;
+  }
+  .snow::before { --tile: 400px; --period: 21s; opacity: .58 }
+  .snow::after { --tile: 620px; --period: 14s; background-position: 93px 257px }
+  .motion:has(:checked) ~ .snow::before,
+  .motion:has(:checked) ~ .snow::after { animation-play-state: paused }
+  @keyframes drift {
+    to { transform: translate(calc(-1 * var(--tile)), var(--tile)) }
+  }
 }
 #game { min-height: 90svh; display: grid; place-items: center; padding: 110px 6vw; outline: none }
 #game::before { background: linear-gradient(var(--ink),transparent 28% 70%,var(--ink)), #03091352 }

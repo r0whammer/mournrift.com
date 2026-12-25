@@ -1,26 +1,19 @@
----
-import '@fontsource/cormorant-garamond/latin-500.css';
-import '../style.css';
-
-const title = 'Mournrift — Dark Fantasy Action RPG';
-const description = 'Death let you go. Something followed. Mournrift is a loot-driven action RPG set in a haunted northern wilderness. In development.';
-const share = new URL('/share.jpg', Astro.site);
----
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <link rel="stylesheet" href="/style.css" />
+    <title>Mournrift — Dark Fantasy Action RPG</title>
+    <meta name="description" content="Death let you go. Something followed. Mournrift is a loot-driven action RPG set in a haunted northern wilderness. In development." />
     <meta name="theme-color" content="#060d13" />
-    <link rel="canonical" href={Astro.site} />
+    <link rel="canonical" href="https://mournrift.com/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.site} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={share} />
+    <meta property="og:url" content="https://mournrift.com/" />
+    <meta property="og:title" content="Mournrift — Dark Fantasy Action RPG" />
+    <meta property="og:description" content="Death let you go. Something followed. Mournrift is a loot-driven action RPG set in a haunted northern wilderness. In development." />
+    <meta property="og:image" content="https://mournrift.com/share.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Mournrift concept art of a lone traveler overlooking a moonlit river." />
@@ -34,7 +27,6 @@ const share = new URL('/share.jpg', Astro.site);
           <source media="(max-aspect-ratio: 9/10)" srcset="/valley.webp" />
           <img class="scene" src="/north.webp" fetchpriority="high" alt="Concept art of a cloaked traveler standing across the river from a village beneath an enormous moon." />
         </picture>
-        <div class="snow" aria-hidden="true"></div>
         <header>
           <img src="/favicon.svg" alt="" width="48" height="54" />
           <span class="label">In development</span>
@@ -48,12 +40,14 @@ const share = new URL('/share.jpg', Astro.site);
             <path fill="currentColor" d="M0 5L21 18L42 5L21 22ZM21 0L24 8L21 14L18 8Z"/>
           </svg>
         </a>
-        <button hidden aria-label="Pause snowfall">
+        <label class="motion">
+          <input type="checkbox" aria-label="Pause snowfall" />
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M8 5h2v14H8zm6 0h2v14h-2z"/>
             <path d="M8 5v14l11-7z"/>
           </svg>
-        </button>
+        </label>
+        <div class="snow" aria-hidden="true"></div>
       </section>
       <section id="game" aria-labelledby="intro" tabindex="-1">
         <img class="scene" src="/forest.webp" loading="lazy" alt="" />
@@ -68,32 +62,9 @@ const share = new URL('/share.jpg', Astro.site);
       </section>
     </main>
     <footer>
-      <small>© {new Date().getUTCFullYear()} Mournrift</small>
+      <small>© 2026 Mournrift</small>
       <a href="#top" aria-label="Back to top"><img src="/favicon.svg" width="36" height="42" alt="" /></a>
       <small>Concept artwork</small>
     </footer>
-    <script>
-      const snow = document.querySelector('.snow')!;
-      const toggle = document.querySelector('button')!;
-      const motion = matchMedia('(prefers-reduced-motion: reduce)');
-      function setup() {
-        snow.replaceChildren();
-        toggle.hidden = motion.matches;
-        if (motion.matches) return;
-        const count = Math.min(110, Math.ceil(innerWidth / 10));
-        for (let i = 0; i < count; i++) {
-          const flake = document.createElement('i');
-          const size = 1 + Math.random() ** 2 * 3;
-          flake.style.cssText = `left:${Math.random()*110}%;width:${size}px;opacity:${Math.random()*.6+.15};animation-duration:${48/size}s;animation-delay:-${Math.random()*48}s`;
-          snow.append(flake);
-        }
-      }
-      setup();
-      motion.addEventListener('change', setup);
-      toggle.addEventListener('click', () => {
-        const paused = snow.classList.toggle('paused');
-        toggle.setAttribute('aria-label', paused ? 'Resume snowfall' : 'Pause snowfall');
-      });
-    </script>
   </body>
 </html>
